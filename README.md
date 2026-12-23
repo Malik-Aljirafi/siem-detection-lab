@@ -15,8 +15,8 @@ forwards its authentication and system logs to a Splunk Cloud SIEM, where custom
 rules trigger alerts when attacker activity appears. I then played the attacker against the
 host, confirmed every technique was detected, and summarized the activity in a SOC dashboard.
 
-The goal was to gain hands-on **SOC and SIEM experience** — log collection, detection
-engineering, alerting, and triage — the way it is done on a real security team.
+The goal was to gain hands on **SOC and SIEM experience** (log collection, detection
+engineering, alerting, and triage), the way it is done on a real security team.
 
 ---
 
