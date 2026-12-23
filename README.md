@@ -38,24 +38,6 @@ and a dashboard visualizes the activity.
 
 ---
 
-## Attack Simulation & Detections
-
-Each attack was executed against the victim host, then detected with a custom SPL rule saved
-as a scheduled alert.
-
-| # | Attack | MITRE ATT&CK | Detection Logic | Status |
-|---|--------|--------------|-----------------|--------|
-| 1 | SSH brute force (Hydra) | **T1110** Brute Force | Count failed logins per source IP; alert at ≥ 5 | ✅ Detected |
-| 2 | Backdoor account creation | **T1136.001** Create Account: Local Account | Match `new user` events in auth log | ✅ Detected |
-| 3 | Cron job persistence | **T1053.003** Scheduled Task/Job: Cron | Match `crontab ... REPLACE` events | ✅ Detected |
-| 4 | Successful SSH login | **T1078** Valid Accounts | Match `Accepted password` events | ✅ Detected |
-
-**Correlation insight:** Detection 1 (many failures from an IP) combined with Detection 4
-(a successful login from that same IP) indicates a **successful brute-force compromise** —
-the kind of multi-signal story a SOC analyst escalates.
-
----
-
 ## Detection Rules (SPL)
 
 All rules are in [`/detections`](./detections). Example — SSH Brute Force (T1110):
