@@ -1,0 +1,7 @@
+# Detection 3 — Cron Persistence
+# MITRE ATT&CK: T1053.003 (Scheduled Task/Job: Cron)
+# Logic: Match crontab modification events (REPLACE) in syslog.
+# Alert: scheduled every 5 min, trigger when number of results > 0.
+
+index=main host=victim sourcetype=syslog crontab REPLACE
+| table _time, host, _raw

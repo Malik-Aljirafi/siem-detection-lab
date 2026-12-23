@@ -1,0 +1,10 @@
+# Detection 4 — Successful SSH Login
+# MITRE ATT&CK: T1078 (Valid Accounts)
+# Logic: Match successful SSH authentications; extract user and source IP.
+# Paired with Detection 1, a success from an IP with many prior failures
+# indicates a successful brute-force compromise.
+# Alert: scheduled every 5 min, trigger when number of results > 0.
+
+index=main host=victim sourcetype=linux_secure "Accepted password"
+| rex "for (?<user>\S+) from (?<src_ip>\d+\.\d+\.\d+\.\d+)"
+| table _time, host, user, src_ip

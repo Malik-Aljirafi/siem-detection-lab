@@ -1,0 +1,9 @@
+# Detection 1 — SSH Brute Force
+# MITRE ATT&CK: T1110 (Brute Force)
+# Logic: Count failed SSH logins per source IP; alert when a single IP has >= 5 failures.
+# Alert: scheduled every 5 min, trigger when number of results > 0.
+
+index=main host=victim sourcetype=linux_secure "Failed password"
+| rex "from (?<src_ip>\d+\.\d+\.\d+\.\d+)"
+| stats count by src_ip
+| where count >= 5

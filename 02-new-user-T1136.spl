@@ -1,0 +1,8 @@
+# Detection 2 — New User Account Created
+# MITRE ATT&CK: T1136.001 (Create Account: Local Account)
+# Logic: Match account-creation events in the auth log and extract the new username.
+# Alert: scheduled every 5 min, trigger when number of results > 0.
+
+index=main host=victim sourcetype=linux_secure "new user"
+| rex "name=(?<new_user>[^,]+)"
+| table _time, host, new_user
