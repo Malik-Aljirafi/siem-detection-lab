@@ -1,4 +1,4 @@
-# SIEM Detection Lab — Linux Threat Detection with Splunk
+# SIEM Detection Lab: Linux Threat Detection with Splunk
 
 A home SOC lab that monitors a Linux endpoint with Splunk Cloud, simulates real attacker
 techniques, and detects each one with custom SPL detection rules mapped to the
