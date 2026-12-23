@@ -60,11 +60,36 @@ the kind of multi-signal story a SOC analyst escalates.
 
 All rules are in [`/detections`](./detections). Example — SSH Brute Force (T1110):
 
+**Detection 1 — SSH Brute Force (T1110):**
+
 ```spl
 index=main host=victim sourcetype=linux_secure "Failed password"
 | rex "from (?<src_ip>\d+\.\d+\.\d+\.\d+)"
 | stats count by src_ip
 | where count >= 5
+```
+
+**Detection 2 — New User Account Created (T1136.001):**
+
+```spl
+index=main host=victim sourcetype=linux_secure "new user"
+| rex "name=(?<new_user>[^,]+)"
+| table _time, host, new_user
+```
+
+**Detection 3 — Cron Persistence (T1053.003):**
+
+```spl
+index=main host=victim sourcetype=syslog crontab REPLACE
+| table _time, host, _raw
+```
+
+**Detection 4 — Successful SSH Login (T1078):**
+
+```spl
+index=main host=victim sourcetype=linux_secure "Accepted password"
+| rex "for (?<user>\S+) from (?<src_ip>\d+\.\d+\.\d+\.\d+)"
+| table _time, host, user, src_ip
 ```
 
 Each rule is saved as a **scheduled alert** (runs every 5 minutes, triggers when results > 0,
