@@ -79,7 +79,7 @@ A single **SOC Overview** dashboard visualizes the activity: failed logins over 
 attacker IPs, total failed attempts, new accounts created, successful logins, and crontab
 modifications.
 
-![SOC Dashboard](./screenshots/dashboard.png)
+![SOC Dashboard](./screenshots/11-dashboard.png)
 
 ---
 
@@ -90,13 +90,12 @@ modifications.
 | `01-logs-arriving.png` | Victim logs arriving in Splunk |
 | `02-hydra-attack.png` | Hydra brute force cracking the password |
 | `03-failed-logins.png` | Failed-password events in Splunk |
-| `04-backdoor-user.png` | Backdoor account creation in the logs |
-| `05-alerts.png` | All four detection alerts enabled |
-| `07-detect-newuser.png` | New-user detection search returning results |
-| `08-detect-cron.png` | Cron-persistence detection search returning results |
-| `09-alert-bruteforce.png` | Brute-force alert configuration |
+| `04-backdoor-user.png` | Backdoor account creation detected |
+| `05-cron-persistence.png` | Crontab modification detected |
+| `06-08-detections.png` | Each detection search returning results |
+| `09-alerts-list.png` | All four alerts enabled |
 | `10-triggered-alerts.png` | Alerts firing against the attacks |
-| `dashboard.png` | SOC Overview dashboard |
+| `11-dashboard.png` | SOC Overview dashboard |
 
 ---
 
