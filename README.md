@@ -4,7 +4,6 @@ A home SOC lab that monitors a Linux endpoint with Splunk Cloud, simulates real 
 techniques, and detects each one with custom SPL detection rules mapped to the
 MITRE ATT&CK framework.
 
-**Author:** Malik Aljirafi
 **Tools:** Splunk Cloud, Splunk Universal Forwarder, Multipass (Ubuntu 22.04), Hydra, MITRE ATT&CK
 
 ---
